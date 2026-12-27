@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krillion Leaderboard</title>
+<style>
+  :root {
+    --deep: #06162b;
+    --sea: #0c3a5c;
+    --foam: #e8f6ff;
+    --gold: #f4c542;
+    --silver: #c9d3de;
+    --bronze: #d08a4e;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--foam);
+    background: radial-gradient(ellipse at 50% 0%, #15608f 0%, var(--sea) 35%, var(--deep) 100%);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 48px 16px 32px;
+  }
+  header { text-align: center; margin-bottom: 56px; }
+  h1 { font-size: clamp(2rem, 6vw, 3.4rem); letter-spacing: .02em; }
+  h1 .krill { display: inline-block; animation: bob 3s ease-in-out infinite; }
+  .range { opacity: .7; margin-top: 8px; font-size: .95rem; }
+  .podium {
+    display: flex; align-items: flex-end; justify-content: center;
+    gap: 12px; width: 100%; max-width: 720px;
+  }
+  .spot { flex: 1; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  .who { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 4px 12px; }
+  .medal { font-size: 2.4rem; }
+  .name { font-weight: 700; font-size: 1.15rem; margin-top: 4px; overflow-wrap: anywhere; }
+  .total { font-size: 1.9rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .meta { font-size: .78rem; opacity: .7; margin-top: 2px; }
+  .block {
+    width: 100%; border-radius: 10px 10px 0 0;
+    display: flex; justify-content: center; padding-top: 14px;
+    font-size: 2.6rem; font-weight: 900; color: rgba(6, 22, 43, .55);
+    box-shadow: inset 0 6px 0 rgba(255, 255, 255, .35);
+  }
+  .place-1 .block { height: 220px; background: linear-gradient(var(--gold), #c8952a); }
+  .place-2 .block { height: 160px; background: linear-gradient(var(--silver), #8f9cab); }
+  .place-3 .block { height: 110px; background: linear-gradient(var(--bronze), #9a5d2c); }
+  .place-1 .total { color: var(--gold); }
+  .rest { list-style-position: inside; margin-top: 32px; width: 100%; max-width: 420px; padding: 0; }
+  .rest li { display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .catches { margin-top: 56px; width: 100%; max-width: 760px; }
+  .catches h2 { text-align: center; font-size: 1.4rem; margin-bottom: 16px; }
+  .scroll { overflow-x: auto; border-radius: 12px; background: rgba(6, 22, 43, .45); }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: 9px 6px; text-align: center; white-space: nowrap; }
+  thead th { white-space: normal; min-width: 52px; }
+  thead th { font-size: .72rem; font-weight: 600; opacity: .85; vertical-align: bottom; }
+  thead .e { display: block; font-size: 1.6rem; margin-bottom: 2px; }
+  thead small { display: block; opacity: .6; font-weight: 400; }
+  tbody th { text-align: start; font-weight: 700; }
+  tbody tr + tr { border-top: 1px solid rgba(255, 255, 255, .1); }
+  td.top { color: var(--deep); background: var(--gold); font-weight: 800; }
+  td small { display: block; font-size: .7rem; font-weight: 400; opacity: .75; }
+  .today { width: 100%; max-width: 420px; margin-bottom: 56px; padding: 20px; border-radius: 16px;
+    background: rgba(6, 22, 43, .45); box-shadow: inset 0 0 0 1.5px rgba(244, 197, 66, .5); text-align: center; }
+  .today h2 { font-size: 1rem; font-weight: 600; opacity: .8; }
+  .today .champ { font-size: 1.6rem; font-weight: 800; color: var(--gold); margin-top: 4px; overflow-wrap: anywhere; }
+  .today ol { list-style: none; padding: 0; margin-top: 12px; }
+  .today li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 4px; font-variant-numeric: tabular-nums; }
+  .today li + li { border-top: 1px solid rgba(255, 255, 255, .12); }
+  .today li.first { font-weight: 800; }
+  .today li.wait { opacity: .55; }
+  .note { text-align: center; font-size: .8rem; opacity: .6; margin-top: 8px; }
+  .btn {
+    display: inline-block; margin-top: 18px; padding: 10px 20px; border-radius: 999px; border: 0;
+    background: var(--gold); color: var(--deep); font: inherit; font-weight: 800;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn:hover, .btn:focus-visible { filter: brightness(1.08); }
+  .btn.ghost { background: transparent; color: var(--foam); box-shadow: inset 0 0 0 1.5px rgba(232, 246, 255, .4); }
+  .flash { width: 100%; max-width: 520px; margin: -32px 0 32px; padding: 12px 16px; border-radius: 12px;
+    background: rgba(46, 160, 67, .25); box-shadow: inset 0 0 0 1px rgba(46, 160, 67, .6); }
+  .flash.err { background: rgba(218, 54, 51, .22); box-shadow: inset 0 0 0 1px rgba(218, 54, 51, .65); }
+  .flash.warn { background: rgba(244, 197, 66, .16); box-shadow: inset 0 0 0 1px rgba(244, 197, 66, .6); }
+  form.add { width: 100%; max-width: 520px; display: grid; gap: 18px;
+    background: rgba(6, 22, 43, .45); padding: 24px; border-radius: 16px; }
+  form.add label { display: grid; gap: 6px; font-weight: 600; }
+  form.add .hint { font-weight: 400; font-size: .82rem; opacity: .65; }
+  form.add textarea, form.add input[type=text], form.add input[type=password], form.add select {
+    font: inherit; color: var(--foam); background: rgba(232, 246, 255, .08);
+    border: 1.5px solid rgba(232, 246, 255, .25); border-radius: 10px; padding: 10px 12px; width: 100%;
+  }
+  form.add textarea { min-height: 130px; resize: vertical; }
+  form.add select option { color: #111; }
+  form.add :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  form.add .check { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+  form.add .row { display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+  footer { margin-top: auto; padding-top: 40px; font-size: .8rem; opacity: .5; }
+  @keyframes bob { 50% { transform: translateY(-6px) rotate(-6deg); } }
+  @media (prefers-reduced-motion: reduce) { h1 .krill { animation: none; } }
+  @media (max-width: 480px) {
+    .total { font-size: 1.4rem; }
+    .name { font-size: .95rem; }
+    .place-1 .block { height: 170px; } .place-2 .block { height: 120px; } .place-3 .block { height: 80px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1><span class="krill">🦐</span> Krillion Leaderboard</h1>
+    <p class="range">Total score · {{RANGE}}</p>{{ACTIONS}}
+  </header>{{FLASH}}
+  <main class="podium">{{PODIUM}}
+  </main>
+  {{REST}}
+  {{BREAKDOWN}}
+  <footer>Totals of every daily score in the group chat.</footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Passcode hash and cookie secret: never commit
+config.json
+# Real results stay on the server; see scores.example.csv
+scores.csv
+backups/
+index.html
+*.tmp
+__pycache__/

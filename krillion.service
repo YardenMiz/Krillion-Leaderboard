@@ -1,0 +1,23 @@
+[Unit]
+Description=Krillion leaderboard (krillion.yardenmizrahi.com)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=yarden
+WorkingDirectory=/home/yarden/projects/krillion-leaderboard
+ExecStart=/usr/bin/python3 server.py
+Environment=KRILLION_HOST=127.0.0.1
+Environment=KRILLION_PORT=8790
+Restart=on-failure
+RestartSec=5
+
+# Lock it down: it only needs to write inside its own folder.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/yarden/projects/krillion-leaderboard
+
+[Install]
+WantedBy=multi-user.target
