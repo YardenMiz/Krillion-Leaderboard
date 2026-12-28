@@ -96,8 +96,37 @@
   form.add .check { display: flex; gap: 8px; align-items: center; font-weight: 400; }
   form.add .row { display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
   footer { margin-top: auto; padding-top: 40px; font-size: .8rem; opacity: .5; }
+  /* Bubbles rising behind everything; decoration only */
+  .bubbles { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .bubbles i {
+    position: absolute; top: 100%; width: var(--size); height: var(--size); border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .75) 0 9%, rgba(232, 246, 255, .12) 24%, rgba(232, 246, 255, .05) 60%, rgba(232, 246, 255, .28) 100%);
+    box-shadow: inset 0 0 0 1px rgba(232, 246, 255, .35);
+    animation: rise linear infinite;
+  }
+  .bubbles i:nth-child(1) { left: 4%; --size: 18px; --drift: 24px; animation-duration: 17s; animation-delay: -3s; }
+  .bubbles i:nth-child(2) { left: 11%; --size: 8px; --drift: -14px; animation-duration: 12s; animation-delay: -9s; }
+  .bubbles i:nth-child(3) { left: 17%; --size: 30px; --drift: 30px; animation-duration: 22s; animation-delay: -15s; }
+  .bubbles i:nth-child(4) { left: 25%; --size: 12px; --drift: -18px; animation-duration: 14s; animation-delay: -1s; }
+  .bubbles i:nth-child(5) { left: 32%; --size: 20px; --drift: 20px; animation-duration: 19s; animation-delay: -11s; }
+  .bubbles i:nth-child(6) { left: 39%; --size: 7px; --drift: 12px; animation-duration: 11s; animation-delay: -6s; }
+  .bubbles i:nth-child(7) { left: 46%; --size: 26px; --drift: -26px; animation-duration: 21s; animation-delay: -18s; }
+  .bubbles i:nth-child(8) { left: 54%; --size: 10px; --drift: 16px; animation-duration: 13s; animation-delay: -4s; }
+  .bubbles i:nth-child(9) { left: 61%; --size: 16px; --drift: -20px; animation-duration: 16s; animation-delay: -13s; }
+  .bubbles i:nth-child(10) { left: 68%; --size: 34px; --drift: 28px; animation-duration: 24s; animation-delay: -8s; }
+  .bubbles i:nth-child(11) { left: 75%; --size: 9px; --drift: -12px; animation-duration: 12s; animation-delay: -2s; }
+  .bubbles i:nth-child(12) { left: 82%; --size: 22px; --drift: 22px; animation-duration: 18s; animation-delay: -16s; }
+  .bubbles i:nth-child(13) { left: 89%; --size: 13px; --drift: -16px; animation-duration: 15s; animation-delay: -7s; }
+  .bubbles i:nth-child(14) { left: 95%; --size: 28px; --drift: -24px; animation-duration: 23s; animation-delay: -20s; }
   @keyframes bob { 50% { transform: translateY(-6px) rotate(-6deg); } }
-  @media (prefers-reduced-motion: reduce) { h1 .krill { animation: none; } }
+  @keyframes rise {
+    0% { transform: translate(0, 0); opacity: 0; }
+    10% { opacity: .7; }
+    50% { transform: translate(var(--drift), -55vh); }
+    85% { opacity: .7; }
+    100% { transform: translate(0, calc(-100vh - 60px)); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { h1 .krill { animation: none; } .bubbles { display: none; } }
   @media (max-width: 480px) {
     .total { font-size: 1.4rem; }
     .name { font-size: .95rem; }
@@ -106,6 +135,7 @@
 </style>
 </head>
 <body>
+  <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <header>
     <h1><span class="krill">🦐</span> Krillion Leaderboard</h1>
     <p class="range">Total score · {{RANGE}}</p>{{ACTIONS}}
